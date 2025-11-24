@@ -1,0 +1,198 @@
+$content-gap: 33px;
+
+.header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin: clamp(50px, 10vw, 159px) clamp(20px, 5vw, 90px) clamp(50px, 10vw, 130px) clamp(20px, 5vw, 90px);
+
+
+    &__title {
+        font-size: 18px;
+        font-weight: 600;
+        line-height: 28px;
+    };
+
+    &__nav {
+        flex-basis: 250px;
+        width: 250px;
+        flex-shrink: 0;
+        border-radius: 5px;
+        box-shadow: 4px 4px 8px 8px rgba(0, 0, 0, 0.1);
+        padding: 25px 38px 33px 20px;
+        margin-right: 23px;
+        background-color: #FFFF;
+
+        &-item {
+            margin-top: 20px;
+            font-size: 16px;
+            line-height: 28px;
+        };
+
+        &-icon {
+            width: 25px;
+            height: 25px;
+            margin-right: 18px;
+            align-self: center;
+        };
+
+        &-link {
+            display: flex;
+            transition: 0.25s ease color;
+
+            &:hover {
+                color: rgb(176,1,73);
+            };
+        }
+    };
+
+    &__ball {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(40px);
+        opacity: 0.8;
+        mix-blend-mode: screen; 
+
+        &-red {
+            background: radial-gradient(circle at center, #ff4c6a, #ff006a);
+            width: 200px; 
+            height: 200px; 
+            top: 20%; 
+            left: 15%;
+        }
+    }
+
+    &__content {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: $content-gap;
+        flex: 1;
+
+        h1,h2 {
+            white-space: pre-wrap;
+            max-width: 574px;
+            font-size: 36px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        p {
+            font-size: 14px;
+            font-weight: 400;
+            opacity: 50%;
+            max-width: 410px;
+            margin-bottom: auto;
+            color: white;
+        };
+
+        ul {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-bottom: 24px;
+            li {
+                max-width: 160px;
+                font-size: 9px;
+                font-weight: 400;
+                margin-right: 21px;
+                color: rgba(255, 255, 255, 0.5);
+                strong {
+                    font-size: 34px;
+                    font-weight: 700;
+                    color: rgb(255, 255, 255);
+                }
+            }
+        };
+
+        &-meeting {
+            position: relative;
+            flex-basis: 100%;
+            display: flex; 
+            justify-content: space-between; 
+            flex-flow: column wrap;
+            background-color: rgba(25, 70, 186, 0.85); 
+            padding: 29px 0 0 29px;
+            overflow: hidden;
+            
+            p {
+                margin-bottom: 40px;
+            }
+
+            ::before {
+                content: "";
+                position: absolute;
+                top: 0;
+                right: 0;
+                transform: translate(40%, -40%);
+                width: 200px;
+                height: 200px;
+                border-radius: 50%;
+                background: radial-gradient(circle, rgba(255,0,102,0.8), rgba(255,0,102,0));
+                filter: blur(25px);
+            }
+        }
+
+        &-catalogs {
+            display: flex;
+            justify-content: space-between; 
+            flex: 1;
+            gap: $content-gap;
+            h2 {
+                font-size: 32px;
+                margin: 0;
+            }
+
+            p {
+                margin-bottom: 40px;
+            }
+
+            article {
+                display: flex;
+                flex-flow: column wrap;
+                align-items: flex-start;
+                flex-basis:50%;
+                padding: 29px 24px 24px 29px;
+                gap: $content-gap;
+            }
+
+            button {
+                color: white;
+                border: 1px solid white;
+                padding: 13px 23px;
+                font-size: 14px;
+            }
+
+            @media screen and (max-width:1065px) {
+                gap: 0px
+            }
+        }
+
+        &-catalog {
+            background-color: rgba(56, 196, 99, 1);
+        }
+
+        &-remote {
+            background-color: rgba(242, 31, 91, 1);
+        }
+        
+    };
+
+    &__catalogs {
+        flex-basis: 50%;
+        margin-left: auto;
+    };
+
+    @media screen and (max-width:990px) {
+        flex-direction: column;
+        margin: 0px;
+        min-width: 730px;
+        
+        &__nav {
+            width: 100%;
+            margin-bottom: 20px;
+        }
+    }
+
+}

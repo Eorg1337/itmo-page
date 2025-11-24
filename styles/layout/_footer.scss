@@ -1,0 +1,61 @@
+.footer {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    background-color: rgb(14, 44, 117);
+    color: white;
+
+    h3 {
+        text-transform: uppercase;
+        margin-bottom: 15px;
+    }
+
+    section {
+        display: flex;
+        flex-basis: 100%;
+        justify-content: space-between;
+        gap: 10px;
+        flex-basis: 25%;
+        padding: 40px 100px;
+
+        @media (min-width: 768px) {
+            flex-basis: 50%; 
+        }
+        
+        @media (min-width: 1024px) {
+            flex-basis: 25%; 
+        }
+
+        button {
+            border: 1px solid #FFFFFF;
+            border-radius: 20px;
+            padding: 10px;
+            margin-top: 10px;
+        }
+
+    };
+
+    &__contacts, &__corp, &__services, &__students {
+        flex-direction: column;
+    }
+
+    &__info 
+    {
+        flex: 1;
+        background-color: rgb(7, 22, 61);
+        p {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 7px;
+        }
+    }
+
+    @media screen and (max-width: 1024px) {
+        .footer section {
+            flex-basis: 50%;
+            padding: 20px 40px;
+        }
+    }
+
+}
